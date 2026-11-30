@@ -126,6 +126,12 @@
   /* ---------- 前后对比截图 ---------- */
   .shot-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   @media(max-width:760px){.shot-pair{grid-template-columns:1fr}}
+  .demo-video{width:100%;max-width:960px;border-radius:14px;border:1px solid var(--line);
+    margin:22px auto 0;display:block;background:#000}
+  .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .thumbs img{width:100%;border-radius:8px;border:1px solid var(--line-2);display:block}
+  .after-shot{width:100%;border-radius:10px;border:1px solid var(--line-2);margin-top:14px;display:block}
+  .shot-cap{font-size:12px;color:var(--ink-3);margin-top:8px;line-height:1.6}
   .shot{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
   .shot .cap{padding:11px 14px;font-size:12.5px;font-weight:700;border-bottom:1px solid var(--line);
     display:flex;align-items:center;gap:8px}
@@ -289,13 +295,13 @@
       <pre id="termout" aria-live="polite"></pre>
     </div>
 
-    <!-- 真人解说视频占位。分镜见本文件顶部注释；建议 16:9、45–60 秒、静音可自动播放 -->
-    <div class="video-slot">
-      <div class="play">▶</div>
-      <b>演示视频（待录制）</b>
-      <small>建议 45–60 秒、16:9、静音循环。分镜：① 桌面只有三个 App（5s）② 粘一条命令回车（8s）③ 终端跑完、打开 timeline.md（15s）④ 往下滚动看三平台内容混排（15s）⑤ 回到终端展示对账"差额 0"（10s）</small>
-    </div>
-    <p class="note"><b>为什么先做终端回放：</b>它不需要视频文件、不占带宽、离线也能看，而且它展示的是真实输出——比任何手绘 mockup 都更可信。真人视频录好后替换上面的占位框即可。<b>回放中的账号与凭证信息已脱敏。</b></p>
+    <!-- 演示视频：真实录屏，11.6 MB。preload="none" + 封面，避免首屏拖慢 -->
+    <video class="demo-video" controls preload="none" playsinline
+           poster="img/after-timeline.jpg">
+      <source src="media/demo.mp4" type="video/mp4">
+      你的浏览器不支持视频播放，<a href="media/demo.mp4">点此下载观看</a>。
+    </video>
+    <p class="note" style="text-align:center"><b>真实录屏，未做剪辑美化。</b>画面里出现的书籍、邮件、对话均为作者本人账号；终端回放中的凭证信息已脱敏。</p>
   </div>
 </section>
 
@@ -352,7 +358,12 @@
             <div class="app"><span>💬</span><div><b>DeepSeek</b><span>99 场对话，导出后仍是一堆 JSON</span></div></div>
           </div>
           <p style="margin:14px 0 0;font-size:13px;color:var(--ink-3)">三种格式、三套时间、无法一起喂给 AI。</p>
-          <div class="ph" style="margin-top:14px">📷 这里放<b>手动整理时</b>的截图（三个 App 各截一张）</div>
+          <div class="thumbs">
+            <img src="img/before-weread.jpg"   alt="微信读书：2481 个笔记散落在 255 本书上" loading="lazy">
+            <img src="img/before-qqmail.jpg"   alt="QQ 邮箱：收件箱 2049 封" loading="lazy">
+            <img src="img/before-deepseek.jpg" alt="DeepSeek：一堆按月份排列的对话" loading="lazy">
+          </div>
+          <p class="shot-cap">真实截图：三个 App、三种格式、三套时间线，彼此不通。</p>
         </div>
       </div>
       <div class="shot after">
@@ -370,11 +381,12 @@
 **[微信读书 · 事实]**
 &gt; 而中间的大多数才是真正在改变世界的力量。
 「二元对立」是一种认知上的省力装置…</pre>
-          <div class="ph" style="margin-top:14px">📷 这里放<b>跑完后</b>的截图（编辑器里打开 timeline.md）</div>
+          <img class="after-shot" src="img/after-timeline.jpg" alt="在编辑器里打开 timeline.md：覆盖 2015-09-25 至 2026-11-11，共 1907 条" loading="lazy">
+          <p class="shot-cap">跑完之后：一个文件，按时间混排 2015–2026 的全部思考。</p>
         </div>
       </div>
     </div>
-    <p class="note">右上的示例内容来自内置的<b>虚构样例数据</b>——你的真实笔记不会出现在这个页面上。</p>
+    <p class="note">右侧代码块里的内容来自内置的<b>虚构样例数据</b>；<b>真实截图</b>展示的是作者本人的账号与时间线，仅用于说明效果。</p>
   </div>
 </section>
 
@@ -679,7 +691,7 @@
     </div>
     <div class="btns">
       <a class="btn btn-primary" href="#demo" id="cta-copy">📥 复制一行命令</a>
-      <a class="btn btn-ghost" aria-disabled="true" href="#" onclick="return false;">💻 下载便携包 <small>Windows / macOS · 即将推出</small></a>
+      <a class="btn btn-ghost" href="#setup">📖 完整上手步骤</a>
       <a class="btn btn-ghost" href="https://github.com/Zoin-Hub/selfloom" target="_blank" rel="noopener">GitHub</a>
       <a class="btn btn-ghost" href="https://gitee.com/Zoin-Hub/selfloom" target="_blank" rel="noopener">Gitee</a>
     </div>

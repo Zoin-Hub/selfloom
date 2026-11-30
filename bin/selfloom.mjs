@@ -172,6 +172,14 @@ async function cmdSync(args) {
     console.log(`\n${C.dim('— 解析诊断（前几条对话，用于定位格式偏差）—')}`);
     for (const d of r.diagnostics) console.log('  ' + JSON.stringify(d));
   }
+  // 服务端 skill 版本提示：只提示，不影响本次结果
+  if (typeof a.getUpgradeNotice === 'function') {
+    const up = a.getUpgradeNotice();
+    if (up && up.latest) {
+      console.log(C.dim(`\n注：${a.label ?? p} 服务端提示 skill 已有 ${up.latest}（selfloom 声明 ${up.current}）。`));
+      console.log(C.dim('    本次数据已正常取回、对账照常进行，不影响结果；后续版本会跟进新版契约。'));
+    }
+  }
   console.log(`\n下一步：${C.bold('npx selfloom export')} 生成统一产物`);
 }
 

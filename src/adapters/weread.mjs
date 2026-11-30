@@ -21,7 +21,16 @@ export const platform = 'weread';
 export const label = '微信读书';
 
 const GATEWAY = 'https://i.weread.qq.com/api/agent/gateway';
-const SKILL_VERSION = '1.0.5';
+// 我们实际实现的是 1.0.5 的契约，所以如实声明 1.0.5。
+// 若服务端将来硬性要求新版本、导致请求失败，可用环境变量临时切换，不必等新版本发布：
+//   $env:SELFLOOM_WEREAD_SKILL_VERSION = "1.0.6"
+const SKILL_VERSION = process.env.SELFLOOM_WEREAD_SKILL_VERSION || '1.0.5';
+
+/** 服务端最近一次返回的升级提示（只记录，不阻断） */
+let lastUpgrade = null;
+export function getUpgradeNotice() {
+  return lastUpgrade;
+}
 const WEREAD_DIR = join(RAW_DIR, 'weread');
 const BOOKS_DIR = join(WEREAD_DIR, 'books');
 const INDEX_FILE = join(WEREAD_DIR, 'index.json');
@@ -62,7 +71,15 @@ async function call(apiName, params, key, debug) {
   }
   if (debug) console.error(`[weread] ${apiName} HTTP ${res.status}`);
   if (res.status === 401) throw new Error('鉴权失败（401）：API Key 无效或已重置，请重新运行 selfloom auth weread');
-  if (json.upgrade_info) throw new Error(`服务端要求升级 skill：${JSON.stringify(json.upgrade_info)}`);
+  if (json.upgrade_info) {
+    // 官方原文：「本次请求已正常处理，请先使用当前回包完成用户请求……不要因升级提示重试本次请求」。
+    // 所以这里只记录提示，绝不能丢弃回包——早先直接 throw 会让整次同步失败。
+    lastUpgrade = {
+      latest: json.upgrade_info.latest_version ?? null,
+      current: json.upgrade_info.current_version ?? SKILL_VERSION,
+      url: json.upgrade_info.upgrade_url ?? null,
+    };
+  }
   if (typeof json.errcode === 'number' && json.errcode !== 0) {
     throw new Error(`errcode=${json.errcode} ${json.errmsg ?? ''}`);
   }
